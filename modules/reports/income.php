@@ -167,8 +167,8 @@ include __DIR__ . '/../../includes/header.php';
                                     <td><span class="badge bg-light text-dark border"><?php echo $p['receipt_folio']; ?></span></td>
                                     <td><?php echo date('d/m/Y H:i', strtotime($p['paid_at'])); ?></td>
                                     <td><?php echo ucfirst($p['method']); ?></td>
-                                    <td><?php echo htmlspecialchars($p['cash_register_name']); ?></td>
-                                    <td><?php echo htmlspecialchars($p['username']); ?></td>
+                                    <td><?php echo htmlspecialchars($p['cash_register_name'] ?? '—'); ?></td>
+                                    <td><?php echo htmlspecialchars($p['username'] ?? '—'); ?></td>
                                     <td class="text-end fw-bold"><?php echo CURRENCY_SYMBOL . number_format($p['amount_total'], 2); ?></td>
                                 </tr>
                                 <?php endforeach; ?>

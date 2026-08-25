@@ -211,8 +211,8 @@ include __DIR__ . '/../../includes/header.php';
                                     <tr>
                                         <td><?php echo date('H:i', strtotime($pay['paid_at'])); ?></td>
                                         <td><?php echo $pay['receipt_folio']; ?></td>
-                                        <td><?php echo htmlspecialchars(substr($pay['client_name'], 0, 30)); ?></td>
-                                        <td><?php echo htmlspecialchars($pay['contract_number']); ?></td>
+                                        <td><?php echo htmlspecialchars(substr($pay['client_name'] ?? '—', 0, 30)); ?></td>
+                                        <td><?php echo htmlspecialchars($pay['contract_number'] ?? '—'); ?></td>
                                         <td><?php echo $pay['method']; ?></td>
                                         <td class="text-end text-success fw-bold"><?php echo CURRENCY_SYMBOL . number_format($pay['amount_total'], 2); ?></td>
                                     </tr>
@@ -248,9 +248,9 @@ include __DIR__ . '/../../includes/header.php';
                                 <?php if (!empty($debtors)): ?>
                                     <?php foreach ($debtors as $debtor): ?>
                                     <tr>
-                                        <td><?php echo htmlspecialchars(substr($debtor['name'], 0, 30)); ?></td>
-                                        <td><?php echo htmlspecialchars($debtor['contract_number']); ?></td>
-                                        <td><?php echo htmlspecialchars($debtor['neighborhood']); ?></td>
+                                        <td><?php echo htmlspecialchars(substr($debtor['name'] ?? '—', 0, 30)); ?></td>
+                                        <td><?php echo htmlspecialchars($debtor['contract_number'] ?? '—'); ?></td>
+                                        <td><?php echo htmlspecialchars($debtor['neighborhood'] ?? '—'); ?></td>
                                         <td class="text-danger"><?php echo $debtor['oldest_debt']; ?></td>
                                         <td class="text-end fw-bold text-danger"><?php echo CURRENCY_SYMBOL . number_format($debtor['total_debt'], 2); ?></td>
                                     </tr>

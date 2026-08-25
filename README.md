@@ -31,6 +31,23 @@ money*, and *does the till balance*.
 Roles matter here: a collections clerk should be able to take money and not to
 rewrite a contract.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Quick Pay](docs/img/quick-pay.png) | ![Debtors](docs/img/debtors.png) |
+| **Counter view.** A cashier signed in to register 2 sees the biggest debtors with their grouped balance and one button to collect. | **Overdue accounts.** Sortable, searchable, printable to PDF — the list the collections team works from every morning. |
+| ![Dashboard](docs/img/dashboard.png) | ![Cash cut](docs/img/cash-cut.png) |
+| **Dashboard.** Income this month and today, active contracts, outstanding balance, and payment methods at a glance. | **Till close.** Totals by payment method and by cashier for a given day, with the overdue report underneath. |
+
+![Clients](docs/img/clients.png)
+
+**Client roster.** One client can hold several contracts. Status is derived from
+their charges, so "Atrasado" is computed rather than stored and can never drift.
+
+> Screenshots are generated from this repository's own `schema.sql` +
+> `demo_data.sql`, so every name, address and phone number is invented.
+
 ## Security
 
 Built as a system that handles other people's money, so the security work is in the
