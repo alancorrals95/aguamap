@@ -1,0 +1,22 @@
+# Configuración generada por el instalador — contiene credenciales
+config/config.php
+!config/config.example.php
+!config/.gitkeep
+
+# Registros
+logs/
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Volcados de base de datos reales
+backup*.sql
+dump*.sql
+
+# Notas locales
+notas/
+scratch/
