@@ -70,9 +70,12 @@ CREATE TABLE `clients` (
   `municipality` varchar(100) DEFAULT NULL,
   `state` varchar(100) DEFAULT NULL,
   `country` varchar(100) DEFAULT 'México',
+  `notes` text DEFAULT NULL,
   `created_at` timestamp DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX `idx_name` (`name`),
+  INDEX `idx_rfc` (`rfc`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
@@ -125,6 +128,7 @@ CREATE TABLE `payments` (
   `cash_register_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `amount_total` decimal(10,2) NOT NULL,
+  `status` enum('completado','cancelado') NOT NULL DEFAULT 'completado',
   `method` varchar(50) NOT NULL, -- Efectivo, Tarjeta, Transferencia, Cheque
   `reference` varchar(100) DEFAULT NULL,
   `notes` text DEFAULT NULL,
@@ -132,7 +136,9 @@ CREATE TABLE `payments` (
   PRIMARY KEY (`id`),
   FOREIGN KEY (`cash_register_id`) REFERENCES `cash_registers`(`id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`),
-  INDEX `idx_paid_at` (`paid_at`)
+  INDEX `idx_paid_at` (`paid_at`),
+  INDEX `idx_cash_register_id` (`cash_register_id`),
+  INDEX `idx_user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Add foreign key back to charges for payment_id
