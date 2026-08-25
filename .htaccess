@@ -1,0 +1,33 @@
+# Security Protection
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Protect database files
+<FilesMatch "\.(sql|db)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent directory listing
+Options -Indexes
+
+# Block access to hidden files
+<FilesMatch "^\.">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Prevent access to backup and log files
+<FilesMatch "\.(bak|config|dist|inc|ini|log|sh|swp|old)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# XSS Protection Headers (if mod_headers is available)
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+</IfModule>

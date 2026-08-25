@@ -1,0 +1,119 @@
+# AguaMap - Sistema de Gestión de Agua Potable
+
+**Versión:** 1.0.0  
+**Fecha de Lanzamiento:** 16 de Febrero de 2026  
+**Nombre en Código:** Primera Edición
+
+---
+
+## Información de la Versión
+
+Esta es la primera versión oficial de AguaMap, lista para despliegue en servidores de producción.
+
+### Características Incluidas
+
+#### Módulos Principales
+- ✅ Gestión de Clientes (CRUD completo con búsqueda)
+- ✅ Gestión de Contratos (múltiples por cliente)
+- ✅ Facturación y Cargos (generación automática)
+- ✅ Pagos y Cobros (Quick Pay interface)
+- ✅ Gestión de Usuarios (Admin, Supervisor, Cobranza)
+- ✅ Cajas Registradoras (múltiples puntos de cobro)
+
+#### Reportes
+- ✅ Reporte de Deudores (con filtros avanzados)
+- ✅ Corte de Caja (por fecha y método de pago)
+- ✅ Historial de Pagos (búsqueda y filtrado)
+- ✅ Reporte de Ingresos (mensual/anual)
+
+#### Seguridad
+- ✅ Autenticación segura (bcrypt password hashing)
+- ✅ CSRF Protection (token system)
+- ✅ Rate Limiting (anti brute-force)
+- ✅ Session Fingerprinting (anti hijacking)
+- ✅ Security Headers (CSP, X-Frame-Options, etc.)
+- ✅ .htaccess Protection (server-level security)
+- ✅ Input Validation & Sanitization
+
+#### Herramientas Administrativas
+- ✅ Instalador Web (install.php)
+- ✅ Importador de Datos Demo (15 clientes)
+- ✅ Reset de Fábrica (admin-only)
+- ✅ Gestión de Configuración
+
+---
+
+## Requisitos del Sistema
+
+### Servidor
+- PHP >= 8.0
+- MySQL / MariaDB >= 10.3
+- Apache 2.2+ con mod_rewrite
+- HTTPS (recomendado para producción)
+
+### Extensiones PHP Requeridas
+- pdo
+- pdo_mysql
+- mbstring
+- session
+- filter
+
+### Navegadores Soportados
+- Chrome/Edge >= 90
+- Firefox >= 88
+- Safari >= 14
+
+---
+
+## Archivos Incluidos
+
+```
+AguaMap-v1.0-Distribution/
+├── README.md              # Documentación principal
+├── SECURITY.md            # Guía de seguridad
+├── VERSION.txt            # Este archivo
+├── install.php            # Asistente de instalación
+├── install_process.php    # Procesador de instalación
+├── .htaccess              # Configuración Apache
+├── config/                # Plantilla de configuración
+├── database/              # Schema y datos demo
+├── includes/              # Código común
+├── modules/               # Módulos de la aplicación
+└── assets/                # CSS, JS, imágenes
+```
+
+---
+
+## Notas de Instalación
+
+1. **Crear base de datos** antes de ejecutar install.php
+2. **Configurar permisos** de escritura en `/logs`
+3. **Eliminar install.php** después de instalar
+4. **Cambiar contraseñas** por defecto
+5. **Activar HTTPS** en producción
+
+Consulta `README.md` para instrucciones detalladas.
+
+---
+
+## Soporte
+
+Para reportar fallos o proponer funcionalidades, abre un issue en GitHub.
+Si encuentras una vulnerabilidad, revisa primero `SECURITY.md`.
+
+---
+
+## Créditos
+
+**Framework:** PHP 8+ con PDO  
+**UI:** Bootstrap 5 + Font Awesome 6
+
+---
+
+## Licencia
+
+MIT — ver LICENSE.
+
+---
+
+**¡Gracias por elegir AguaMap!** 💧
