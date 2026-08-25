@@ -6,6 +6,7 @@ collections office actually runs on.**
 
 [English](README.md) · [Español](README.es.md)
 
+[![CI](https://github.com/alancorrals95/aguamap/actions/workflows/ci.yml/badge.svg)](https://github.com/alancorrals95/aguamap/actions/workflows/ci.yml)
 ![php](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)
 ![mysql](https://img.shields.io/badge/MySQL-10.3%2B-4479A1?logo=mysql&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-blue)
