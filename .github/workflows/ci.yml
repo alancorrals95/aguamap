@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  php:
+    name: PHP
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.0', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo, pdo_mysql, mbstring
+
+      - name: Lint every file
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            php -l "$f" > /dev/null || { echo "syntax: $f"; fail=1; }
+          done < <(find . -name '*.php')
+          exit $fail
+
+  sql:
+    name: Schema
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mariadb:10.6
+        env:
+          MYSQL_ROOT_PASSWORD: ci
+          MYSQL_DATABASE: aguamap
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+        ports: ['3306:3306']
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Schema and demo data load cleanly
+        run: |
+          mysql -h 127.0.0.1 -uroot -pci aguamap < database/schema.sql
+          mysql -h 127.0.0.1 -uroot -pci aguamap < database/demo_data.sql
+          mysql -h 127.0.0.1 -uroot -pci aguamap \
+            -e "select count(*) as clients from clients;"
+
+  hygiene:
+    name: Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generated config is not committed
+        run: |
+          if git ls-files | grep -q '^config/config\.php$'; then
+            echo "::error::config/config.php holds credentials and must stay local"
+            exit 1
+          fi
+          test -f config/config.example.php
+
+      - name: No credentials in the tree
+        run: |
+          # A literal value that is not empty and not a PHP variable.
+          # install_process.php writes '$db_pass' into a template, which is fine.
+          if grep -rniE "DB_PASS'[[:space:]]*,[[:space:]]*'[^'$][^']*'" \
+               --include='*.php' . | grep -v config.example.php; then
+            echo "::error::hardcoded database password"
+            exit 1
+          fi
+          echo "clean"
+
+      - name: No SQL built by string concatenation
+        run: |
+          if grep -rnE 'query\("[^"]*\$|query\('"'"'[^'"'"']*\$' \
+               --include='*.php' . ; then
+            echo "::error::interpolated SQL - use a prepared statement"
+            exit 1
+          fi
+          echo "clean"
